@@ -2,7 +2,7 @@
 
 AgroConnect is a Flutter app for agricultural trade, equipment rentals, and farm work. It gives farmers, buyers, workers, equipment holders, and shop owners a place to manage listings and bookings, connect with other users, and check local weather.
 
-[Features](#features) · [Getting started](#getting-started) · [Database setup](#database-setup) · [Project structure](#project-structure) · [Troubleshooting](#troubleshooting)
+[Features](#features) · [Academic project report](#academic-project-report) · [Getting started](#getting-started) · [Database setup](#database-setup) · [Project structure](#project-structure) · [Troubleshooting](#troubleshooting)
 
 ## Features
 
@@ -32,6 +32,38 @@ AgroConnect is a Flutter app for agricultural trade, equipment rentals, and farm
 | Weather and location | OpenWeather and Geolocator |
 
 The repository includes Flutter platform folders for Android, iOS, web, Windows, macOS, and Linux. Build support depends on the host tools and any platform permissions that each feature requires.
+
+## Academic project report
+
+AgroConnect grew out of the B.E. project *Multi-User Digital Platform for Enhancing Agricultural Collaboration and Employment*. The team studied how farmers and rural businesses find seasonal workers, negotiate produce sales, and locate available equipment. The project brought these activities into a role-based marketplace so users could discover listings, coordinate directly, and build a record of completed work and peer reviews.
+
+### Design and repository implementation
+
+The report describes a mobile client connected to a Node.js application layer and a MySQL database. The implementation in this repository uses Flutter with Supabase Auth and PostgreSQL. Follow the setup below to run this checkout.
+
+| Area | Design described in the report | Implementation in this repository |
+| --- | --- | --- |
+| Accounts and discovery | Role dashboards for farmers, workers, buyers, sellers, and equipment owners | Email and password sign-in, role dashboards, listings, applications, and bookings |
+| Match Score | Ranks nearby candidates using distance (40%), availability (35%), and how well skills or resources match the request (25%) | Users can browse and apply through the existing screens. The ranking algorithm is a design reference from the report. |
+| Honour Score | Combines peer ratings, transaction completion, and feedback quality into four trust tiers | The review service calculates an Honor Score from ratings, review volume, and recent activity. The SQL schema defines its own levels, from Bronze to Diamond. |
+| Sales and market information | Describes sales totals, active listings, units sold, prices per kilogram, and a market price reference | The repo includes crop and product listings, orders, and optional market data configuration. |
+
+### Evaluation reported by the project team
+
+The report describes a four-week evaluation involving 140 participants and 288 transactions across three agricultural districts. Chapter 5 reports these results for the evaluated system:
+
+| Measure | Reported result |
+| --- | ---: |
+| Functional accuracy | 96.9% |
+| Transaction success rate | 98.3% |
+| Mean response time | 1.87 seconds |
+| Net Promoter Score | 78 |
+
+These figures describe the study in the project report. The figures have not been reproduced for this GitHub checkout.
+
+### Future work described in the report
+
+The report proposes regional language voice access, UPI payments, IoT sensor data, crop price forecasting, tamper-resistant transaction records, and links to agricultural support schemes.
 
 ## Getting started
 
@@ -104,4 +136,6 @@ For bugs and feature requests, use the repository's [Issues page](https://github
 
 ## Credits and license
 
-Deepan R co-authored AgroConnect and maintains this repository. The original documentation identifies the project as MIT licensed. A standalone license file is not present in this checkout.
+**Academic project report:** Abinaya S, Ajmal Adhif A, and Deepan R. Department of Computer Science and Engineering, Velalar College of Engineering and Technology, April 2026.
+
+**Repository maintainer:** Deepan R. The original documentation identifies the project as MIT licensed. A standalone license file is not present in this checkout.
