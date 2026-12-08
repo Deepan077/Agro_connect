@@ -1,338 +1,107 @@
-# AgroConnect 🌾
+# AgroConnect
 
-A comprehensive Flutter-based agricultural marketplace and management platform connecting farmers, workers, equipment owners, and buyers. AgroConnect provides a unified solution for buying/selling crops, hiring workers, renting equipment, posting jobs, and managing farm operations with real-time interactions and reviews.
+AgroConnect is a Flutter app for agricultural trade, equipment rentals, and farm work. It gives farmers, buyers, workers, equipment holders, and shop owners a place to manage listings and bookings, connect with other users, and check local weather.
 
-## 📋 Table of Contents
+[Features](#features) · [Getting started](#getting-started) · [Database setup](#database-setup) · [Project structure](#project-structure) · [Troubleshooting](#troubleshooting)
 
-- [Features](#features)
-- [Project Structure](#project-structure)
-- [Prerequisites](#prerequisites)
-- [Installation](#installation)
-- [Database Setup](#database-setup)
-- [Configuration](#configuration)
-- [Running the App](#running-the-app)
-- [Key Components](#key-components)
-- [Troubleshooting](#troubleshooting)
-- [Documentation](#documentation)
+## Features
 
-## ✨ Features
+| Role | What you can do |
+| --- | --- |
+| Farmer | Post crops for sale, hire workers, review job applications, and book equipment. |
+| Worker | Browse available jobs, apply, and track applications. |
+| Equipment holder | List equipment for rent, manage incoming bookings, and view rental history. |
+| Shop owner | Manage products and store listings, and review orders. |
+| Buyer | Browse crops and shop products and view past orders. |
 
-### Core Functionality
-- **User Roles**: Farmer, Buyer, Worker, Equipment Owner with role-based access control
-- **Marketplace**: Buy and sell agricultural products with real-time listings
-- **Equipment Rental**: Rent and lend farming equipment
-- **Job Management**: Post jobs and apply for work opportunities
-- **Reviews & Ratings**: Rate users and provide detailed feedback
-- **Messaging**: Real-time conversations between users
-- **Weather Integration**: Get weather updates for agricultural planning
-- **Offline Support**: Local storage fallback for network disruptions
+- **Profiles and access:** Email and password sign-in, profile management, and a dashboard that shows actions for the user's role.
+- **Marketplace and communication:** Crop and product listings, order history, and conversations between users.
+- **Reviews:** Write reviews, view ratings on profiles, and see aggregated rating summaries.
+- **Updates:** Notifications, an activity feed, and daily farm status posts.
+- **Weather:** Current conditions and forecasts from OpenWeather, with location access where available.
+- **Network interruptions:** If a product write to the Supabase products table fails, the app attempts to save to the user's profile and can fall back to local Hive storage. Network diagnostics are available in the app.
 
-### Advanced Features
-- Real-time notifications
-- Daily status updates
-- Network diagnostics and health checks
-- Activity feed and interactions tracking
-- Equipment booking system
-- Job application management
+## Technology
 
-## 📁 Project Structure
+| Layer | Tools |
+| --- | --- |
+| App | Flutter and Dart, with Material widgets |
+| State | Provider for authentication, theme, and weather state |
+| Backend | Supabase Auth and PostgreSQL with row level security (RLS) |
+| Local storage | Hive for local product storage |
+| Weather and location | OpenWeather and Geolocator |
 
-```
-agro_connect/
-├── lib/
-│   ├── main.dart                      # App entry point
-│   ├── core/
-│   │   ├── config/                    # Supabase, weather, market configuration
-│   │   ├── models/                    # Data models (User, Product, Review, etc.)
-│   │   ├── providers/                 # State management (Auth, Theme, Weather)
-│   │   ├── services/                  # Supabase service, local storage
-│   │   ├── routes/                    # App routing
-│   │   ├── theme/                     # App theme and styling
-│   │   ├── enums/                     # User roles and enums
-│   │   └── utils/                     # Utilities and helpers
-│   ├── features/
-│   │   ├── auth/                      # Authentication screens
-│   │   ├── home/                      # Home screen
-│   │   ├── marketplace/               # Product buying/selling
-│   │   ├── reviews/                   # Review system integration
-│   │   ├── equipment/                 # Equipment rental features
-│   │   ├── farmer/                    # Farmer-specific features
-│   │   ├── worker/                    # Worker-specific features
-│   │   ├── buyer/                     # Buyer order history
-│   │   ├── shop/                      # Store management
-│   │   ├── profile/                   # User profile
-│   │   ├── weather/                   # Weather information
-│   │   └── diagnostics/               # Network diagnostics
-│   └── shared/
-│       └── widgets/                   # Reusable UI components
-├── database/
-│   └── *.sql                          # Database schema and migration scripts
-├── assets/
-│   ├── icons/                         # App icons
-│   └── images/                        # App images
-├── android/                           # Android-specific code
-├── ios/                               # iOS-specific code
-├── web/                               # Web build files
-├── linux/, macos/, windows/           # Desktop platform files
-├── pubspec.yaml                       # Dependencies
-└── docs/
-    └── AGROCONNECT_OPTIMIZED_DOC.md  # Detailed technical documentation
-```
+The repository includes Flutter platform folders for Android, iOS, web, Windows, macOS, and Linux. Build support depends on the host tools and any platform permissions that each feature requires.
 
-## 📦 Prerequisites
+## Getting started
 
-- **Flutter**: Version 3.0 or higher
-- **Dart**: Version 3.0 or higher
-- **Supabase Account**: For backend services
-- **Git**: For version control
-- **Android Studio** or **Xcode**: For mobile development
+You need Git, a Flutter SDK that includes Dart **3.7 or newer, below 4.0**, a target device or browser, and a Supabase development project. Use Android Studio and the Android SDK for Android development, or Xcode on macOS for iOS.
 
-## 🚀 Installation
+### 1. Clone and install
 
-### 1. Clone the Repository
-
-```bash
-git clone https://github.com/ChandraMohan1012/Intelligent-Trading-System.git
-cd agro_connect
-```
-
-### 2. Install Dependencies
-
-```bash
+~~~bash
+git clone https://github.com/Deepan077/Agro_connect.git
+cd Agro_connect
+flutter doctor
 flutter pub get
-```
+~~~
 
-### 3. Set Up Environment
+The checkout does not contain the asset directories declared in [pubspec.yaml](pubspec.yaml). Restore the intended assets under `assets/images/` and `assets/icons/`, or adjust those declarations to match the assets your build includes.
 
-Create or update the Supabase configuration in `lib/core/config/supabase_config.dart` with your credentials.
+### 2. Configure the app
 
-## 🗄️ Database Setup
+| Setting | Where to configure it |
+| --- | --- |
+| Supabase project URL and client key | Set `SupabaseConfig.url` and `SupabaseConfig.anonKey` in [supabase_config.dart](lib/core/config/supabase_config.dart). Use your project's publishable or legacy anon key and enable email sign-in in Supabase Auth. |
+| OpenWeather key | Configure `WeatherConfig.apiKey` in [weather_config.dart](lib/core/config/weather_config.dart) to enable weather forecasts. |
+| Market data | Review [market_config.dart](lib/core/config/market_config.dart) before using the optional market data configuration. |
 
-### Critical: Initialize Database Tables
+Keep service role keys and other private credentials out of Flutter client code and version control. Use your own development backend and keep RLS enabled.
 
-The app requires several tables to function properly. Run SQL scripts from the `database/` folder in your Supabase dashboard:
+### 3. Run the app
 
-#### Step 1: Open Supabase Dashboard
-Navigate to: `https://nptnisllrrylrfoboyuw.supabase.co`
+Once your database and local configuration are ready:
 
-#### Step 2: Run Setup Scripts (in this order)
-
-1. **Products Table** - Choose ONE:
-   - `database/FIX_DATABASE_NOW.sql` (Comprehensive)
-   - `database/create_products_table_NOW.sql` (Alternative)
-   - `database/ULTRA_SIMPLE_products.sql` (Minimal)
-
-2. **Reviews System**:
-   - `database/COMPREHENSIVE_REVIEW_FIX.sql` or
-   - `database/reviews_schema.sql`
-
-3. **Other Schemas** (if needed):
-   - `database/clean_schema.sql`
-   - `database/fix_rls_policies.sql`
-
-#### Step 3: Execute Scripts
-
-1. Go to SQL Editor → New Query
-2. Copy and paste script content
-3. Click RUN
-4. Verify tables appear in Table Editor
-
-#### Step 4: Verify & Restart
-
-Confirm all required tables exist and restart the app.
-
-### Required Tables
-
-- `products` - Agricultural products catalog
-- `users` - User profiles and authentication
-- `reviews` - User reviews and ratings
-- `user_ratings_summary` - Aggregated rating data
-- `job_posts` - Job listings
-- `job_applications` - Job applications
-- `equipment` - Equipment listings
-- `orders` - Purchase orders
-- `interactions` - User interactions tracking
-
-## ⚙️ Configuration
-
-### Supabase Configuration
-
-Edit `lib/core/config/supabase_config.dart`:
-
-```dart
-const String supabaseUrl = 'YOUR_SUPABASE_URL';
-const String supabaseAnonKey = 'YOUR_SUPABASE_ANON_KEY';
-```
-
-### Weather Configuration
-
-Edit `lib/core/config/weather_config.dart` with your weather API credentials.
-
-### Market Configuration
-
-Edit `lib/core/config/market_config.dart` for market-specific settings.
-
-## ▶️ Running the App
-
-### Development
-
-```bash
-flutter run
-```
-
-### Run on Specific Device
-
-```bash
-flutter run -d <device-id>
-```
-
-### List Available Devices
-
-```bash
+~~~bash
 flutter devices
-```
-
-### Clean Build (if issues occur)
-
-```bash
-flutter clean
-flutter pub get
 flutter run
-```
+# Web development, if Chrome is installed:
+flutter run -d chrome
+~~~
 
-## 🔧 Key Components
+## Database setup
 
-### Supabase Service
+1. Start with an empty Supabase development project. Review [updated_clean_schema.sql](database/updated_clean_schema.sql), then use the Supabase SQL Editor to set up the base tables for profiles, jobs and applications, equipment and bookings, crops, products, orders, notifications, and activity.
+2. To enable ratings, review and apply the relevant definitions in [reviews_schema.sql](database/reviews_schema.sql). Verify that `reviews`, `user_ratings_summary`, and their policies and triggers are present.
+3. Check the schema against the features you plan to use. The service also references `interactions` and `marketplace_items`, which the base schema does not define. Verify their schema and access policies before relying on those features.
+4. Sign in with development accounts for the roles you need. Check that each session can read and write only the records its role is meant to access.
 
-Location: `lib/core/services/supabase_service.dart`
+**Existing databases:** The base schema and several repair scripts in [database/](database/) contain `DROP TABLE` statements. Review them before applying changes. For a database with data, back it up and use targeted migrations. The [technical notes](docs/AGROCONNECT_OPTIMIZED_DOC.md) describe the legacy repair scripts and product storage fallback.
 
-Handles all Supabase operations:
-- Authentication
-- CRUD operations
-- Real-time subscriptions
-- File uploads
+## Project structure
 
-### Review System Integration
+| Path | Purpose |
+| --- | --- |
+| [lib/main.dart](lib/main.dart) | App entry point and initialization for Supabase, Hive, and providers |
+| [lib/core/](lib/core/) | Configuration, models, routes, providers, and backend services |
+| [lib/features/](lib/features/) | Screens and logic for authentication, jobs, equipment, marketplace, reviews, and weather |
+| [lib/shared/widgets/](lib/shared/widgets/) | Shared UI for forms, job listings, notifications, and activity |
+| [database/](database/) | Base schemas, review setup, and SQL repair scripts |
+| [docs/](docs/) | Setup notes and technical reference |
+| [test/](test/) and [test_scripts/](test_scripts/) | Integration checks and targeted diagnostic scripts |
 
-Location: `lib/features/reviews/`
+## Troubleshooting
 
-**Usage Example:**
+| Symptom | What to check |
+| --- | --- |
+| The build reports missing assets | Check the asset directories and entries in [pubspec.yaml](pubspec.yaml). |
+| Sign-in fails | Check the Supabase URL and client key, the project's email authentication settings, and any required email confirmation. |
+| A listing, booking, or review fails to save | Check the table and column names, signed-in user role, and RLS policy for that operation. |
+| Weather is unavailable | Check the OpenWeather key, location permission, and device connection. |
+| The emulator or device cannot connect | Check its internet access and run the app's network diagnostics. |
 
-```dart
-import 'package:agro_connect/features/reviews/reviews.dart';
+For bugs and feature requests, use the repository's [Issues page](https://github.com/Deepan077/Agro_connect/issues). Include your platform, Flutter version, and steps to reproduce the problem. Remove credentials from any logs you share.
 
-// Compact rating widget
-ReviewIntegration.buildCompactRating(userId: 'user123')
+## Credits and license
 
-// Full rating with details
-ReviewIntegration.buildFullRating(userId: 'user123')
-
-// Review submission button
-ReviewIntegration.buildReviewButton(targetUserId: 'user123')
-```
-
-### Authentication Provider
-
-Location: `lib/core/providers/auth_provider.dart`
-
-Manages user authentication and session state.
-
-### Theme Provider
-
-Location: `lib/core/providers/theme_provider.dart`
-
-Handles app theming and appearance settings.
-
-## 🐛 Troubleshooting
-
-### Database Errors
-
-**Problem**: Reviews or products not working
-- **Solution**: Run appropriate SQL script from `database/` folder
-- Check Supabase RLS policies are enabled
-- Verify table structure in Supabase dashboard
-
-### Network Errors
-
-**Problem**: "Network error" or offline mode
-- **Solution**: 
-  - Check device/emulator internet connection
-  - Run in-app diagnostics: My Store → Run Diagnostics
-  - Verify Supabase credentials in config
-  - Check firewall/VPN settings
-
-### App Won't Start
-
-**Problem**: Build or runtime errors
-- **Solution**:
-  ```bash
-  flutter clean
-  flutter pub get
-  flutter run
-  ```
-
-### Emulator Issues
-
-**Problem**: Android emulator won't connect to Supabase
-- **Solution**:
-  ```bash
-  flutter emulators --launch <emulator-name>
-  flutter run
-  ```
-
-### RLS Policy Errors
-
-**Problem**: "Permission denied" in reviews or products
-- **Solution**:
-  - Run `database/fix_rls_policies.sql`
-  - Check RLS policies in Supabase dashboard
-  - Verify user authentication status
-
-## 📚 Documentation
-
-### Comprehensive Guide
-
-See `docs/AGROCONNECT_OPTIMIZED_DOC.md` for:
-- Detailed database setup
-- RLS and security configuration
-- Testing and debugging steps
-- Integration examples
-- Advanced troubleshooting
-
-### Code Documentation
-
-Key service files have inline documentation:
-- `lib/core/services/supabase_service.dart` - Backend service
-- `lib/features/reviews/services/review_service.dart` - Review operations
-- `lib/core/utils/database_health_check.dart` - Database diagnostics
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/YourFeature`)
-3. Commit changes (`git commit -m 'Add YourFeature'`)
-4. Push to branch (`git push origin feature/YourFeature`)
-5. Open a Pull Request
-
-## 📄 License
-
-This project is open source and available under the MIT License.
-
-## 👤 Author
-
-**Chandra Mohan**
-- GitHub: [@ChandraMohan1012](https://github.com/ChandraMohan1012)
-- Email: chandruselvam1012@gmail.com
-
-## 📞 Support
-
-For issues, questions, or suggestions:
-- Open an issue on GitHub
-- Check existing documentation in `docs/`
-- Review database scripts in `database/`
-
----
-
-**Last Updated**: January 30, 2026
-
-**Repository**: [Intelligent-Trading-System](https://github.com/ChandraMohan1012/Intelligent-Trading-System)
+Original author: Chandra Mohan. This repository is maintained by Deepan R. The original documentation identifies the project as MIT licensed. A standalone license file is not present in this checkout.
