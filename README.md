@@ -104,4 +104,4 @@ For bugs and feature requests, use the repository's [Issues page](https://github
 
 ## Credits and license
 
-Original author: Chandra Mohan. This repository is maintained by Deepan R. The original documentation identifies the project as MIT licensed. A standalone license file is not present in this checkout.
+Deepan R co-authored AgroConnect and maintains this repository. The original documentation identifies the project as MIT licensed. A standalone license file is not present in this checkout.
